@@ -96,6 +96,9 @@ class Harmony:
         Generate novel options based on current context and history.
         """
         new_options = [f"{opt}_enhanced" for opt in options]
+        # Ensure we always have at least one more option than input
+        if len(new_options) <= len(options):
+            new_options.append("explore")
         if urasil:
             successful_decisions = [m['decision'] for m in urasil.memory.entries
                                    if m.get('type') == 'decision' and m.get('outcome') == 'good']

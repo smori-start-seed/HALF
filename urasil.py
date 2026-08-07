@@ -17,6 +17,7 @@ from constants import (
     DECISIONS
 )
 from memory import Memory
+import random
 
 class Urasil:
     """
@@ -132,22 +133,20 @@ class Urasil:
         """
         Make a decision based on meaning, harmony feedback, and memory.
         """
-        mood = meaning['mood']
+        mood = meaning['meaning']
         radical_activity = meaning['radical_activity']
         cluster_count = meaning['cluster_count']
         info_density = meaning['info_density']
-        meta_cluster_count = meaning['meta_cluster_count']
+        meta_cluster_count = meaning.get('meta_cluster_count', 0)
         similar_situations = self.memory.recall({
             'mood': mood,
             'radical_activity': radical_activity,
             'cluster_count': cluster_count
         }, max_entries=5)
         if similar_situations:
-            best_outcome = max(
-                (s['outcome'] for s in similar_situations if 'outcome' in s),
-                default=None
-            )
-            if best_outcome:
+            outcomes = [s['outcome'] for s in similar_situations if 'outcome' in s and s['outcome'] is not None]
+            if outcomes:
+                best_outcome = max(outcomes)
                 for s in similar_situations:
                     if s.get('outcome') == best_outcome and 'decision' in s:
                         candidate_decision = s['decision']

@@ -78,18 +78,18 @@ class EmotionSystem:
         if cell.type == 'radical':
             emotions['excitement'] = 0.8
 
-        if cell.cluster_id is not None:
+        if cell.cluster_id is not None and world_state.get('clusters'):
             cluster = world_state['clusters'].get(cell.cluster_id)
-            if cluster and cluster['stability'] > EMOTION_THRESHOLDS['high_stability']:
+            if cluster and cluster.get('stability', 0) > EMOTION_THRESHOLDS['high_stability']:
                 emotions['contentment'] = 0.6
 
         # Emotions based on world state
-        if world_state['energy'] > EMOTION_THRESHOLDS['high_energy']:
+        if world_state.get('energy', 0) > EMOTION_THRESHOLDS['high_energy']:
             emotions['optimism'] = 0.5
-        elif world_state['energy'] < EMOTION_THRESHOLDS['low_energy']:
+        elif world_state.get('energy', 0) < EMOTION_THRESHOLDS['low_energy']:
             emotions['pessimism'] = 0.6
 
-        if world_state['radical_count'] > EMOTION_THRESHOLDS['high_radicals']:
+        if world_state.get('radical_count', 0) > EMOTION_THRESHOLDS['high_radicals']:
             emotions['alertness'] = 0.7
 
         return emotions

@@ -47,12 +47,15 @@ class Cluster:
             self.center_y = total_y / count
 
     def calculate_stability(self):
-        """Calculate stability based on shared info and cell count."""
+        """Calculate stability based on shared info and cell count.
+        Returns a value between 0.0 and 1.0.
+        """
         if not self.cells:
             return 0.0
-        info_density = len(self.shared_info) / len(self.cells)
+        info_density = min(1.0, len(self.shared_info) / len(self.cells))
         size_factor = min(1.0, len(self.cells) / MIN_CLUSTER_SIZE)
         return (info_density + size_factor) / 2
+
 
     def is_stable(self):
         """Check if the cluster is stable."""

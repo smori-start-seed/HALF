@@ -22,10 +22,17 @@ class MetaCluster:
     def add_cluster(self, cluster):
         """
         Add a cluster to this meta-cluster.
+        Can accept either Cluster or MetaCluster objects.
         """
-        if cluster.cluster_id not in self.clusters:
-            self.clusters[cluster.cluster_id] = cluster
-            self.shared_info.update(cluster.shared_info)
+        # Handle both Cluster and MetaCluster objects
+        cluster_id = getattr(cluster, 'cluster_id', getattr(cluster, 'meta_id', None))
+        if cluster_id is None:
+            return
+        if cluster_id not in self.clusters:
+            self.clusters[cluster_id] = cluster
+            # Handle both Cluster (shared_info) and MetaCluster (shared_info)
+            shared = getattr(cluster, 'shared_info', set())
+            self.shared_info.update(shared)
             self._update_meta_stability()
 
     def remove_cluster(self, cluster_id):
@@ -37,7 +44,8 @@ class MetaCluster:
             # Recalculate shared info
             self.shared_info = set()
             for cluster in self.clusters.values():
-                self.shared_info.update(cluster.shared_info)
+                shared = getattr(cluster, 'shared_info', set())
+                self.shared_info.update(shared)
             self._update_meta_stability()
             return removed_cluster
         return None
@@ -53,7 +61,11 @@ class MetaCluster:
         # Stability is based on:
         # 1. Average stability of member clusters
         # 2. Size of the meta-cluster
-        avg_stability = sum(c.stability for c in self.clusters.values()) / len(self.clusters)
+        # Handle both Cluster (stability) and MetaCluster (meta_stability)
+        avg_stability = sum(
+            getattr(c, 'stability', getattr(c, 'meta_stability', 0.0)) 
+            for c in self.clusters.values()
+        ) / len(self.clusters)
         size_factor = min(1.0, len(self.clusters) / MIN_META_CLUSTER_SIZE)
         info_density = len(self.shared_info) / len(self.clusters) if self.clusters else 0
 
@@ -77,11 +89,20 @@ class MetaCluster:
         count = 0
 
         for cluster in self.clusters.values():
-            for cell in cluster.cells:
-                if cell.x is not None and cell.y is not None:
-                    total_x += cell.x
-                    total_y += cell.y
-                    count += 1
+            # Handle both Cluster and MetaCluster
+            if hasattr(cluster, 'cells'):
+                # It's a Cluster
+                for cell in cluster.cells:
+                    if cell.x is not None and cell.y is not None:
+                        total_x += cell.x
+                        total_y += cell.y
+                        count += 1
+            elif hasattr(cluster, 'get_center'):
+                # It's a MetaCluster, use its center
+                cx, cy = cluster.get_center()
+                total_x += cx
+                total_y += cy
+                count += 1
 
         if count > 0:
             return (total_x / count, total_y / count)

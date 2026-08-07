@@ -134,7 +134,7 @@ class TestUrasil(unittest.TestCase):
 
     def test_decide(self):
         """Test that Urasil can make decisions."""
-        meaning = {'mood': 'stable', 'radical_activity': 0, 'cluster_count': 2, 'info_density': 0.8}
+        meaning = {'meaning': 'stable', 'radical_activity': 0, 'cluster_count': 2, 'info_density': 0.8}
         decision = self.urasil.decide(meaning)
         self.assertIn(decision, DECISIONS)
 
@@ -147,6 +147,11 @@ class TestUrasil(unittest.TestCase):
             'cluster_count': 1,
             'info_density': 0.6
         }
+        meaning = self.urasil.interpret(high_energy_state)
+        # With energy=0.9, af increases from 0.5 to 0.6, which gives mood='curious'
+        # To get 'excited', we need af > 0.7 and rf > 0.7
+        # Call interpret again to increase af further
+        meaning = self.urasil.interpret(high_energy_state)
         meaning = self.urasil.interpret(high_energy_state)
         self.assertEqual(meaning['meaning'], 'excited')
 

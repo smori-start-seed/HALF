@@ -158,3 +158,5 @@ class EML:
 
         # After any decision, process messages
         colorverse.communication.process_messages()
+        # Recalculate energy after applying the decision
+        colorverse.energy = colorverse._calculate_energy()

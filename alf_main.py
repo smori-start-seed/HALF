@@ -101,9 +101,9 @@ def main():
 
             world_state = eml.read_world(colorverse)
             meaning = urasil.interpret(world_state)
-            harmony_check = harmony.resonate(meaning['mood'], context=urasil)
+            harmony_check = harmony.resonate(meaning['meaning'], context=urasil)
             energy_level = harmony.pulse(urasil)
-            new_options = harmony.spark([meaning['mood']], urasil)
+            new_options = harmony.spark([meaning['meaning']], urasil)
             decision = urasil.decide(meaning, harmony_check)
 
             if ETHICS_ENABLED and not args.no_ethics:
