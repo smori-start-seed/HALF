@@ -27,12 +27,6 @@ Before using HALF, please read:
 **HALF is for research and educational purposes only.**
 **Commercial, military, or harmful uses are strictly prohibited.**
 
-## 🚀 Quick Start
-
 ### Requirements
 - Python 3.8+
 
-### Installation
-```bash
-git clone [your-repo-url]
-cd HALF-Framework
