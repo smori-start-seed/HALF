@@ -3,7 +3,7 @@ HALF 3.0: Utility Functions
 Helper functions for visualization, analysis, and debugging. utils.py 
 """
 
-from constants import DEFAULT_GRID_SIZE
+from constants import DEFAULT_GRID_SIZE, ACTIVE, RADICAL_CELL_TYPE
 import json
 import time
 
@@ -107,6 +107,7 @@ def run_simulation_with_stats(steps=1000, visualize_interval=50):
         harmony.log_decision(decision, "executed")
         eml.apply(decision, colorverse)
         colorverse.step()
+        mood = meaning.get('meaning', 'neutral')
         outcome = "good" if colorverse.energy > 0.5 else "neutral"
         urasil.remember_decision(decision, outcome)
         harmony.remember_reflection(decision, outcome, urasil)

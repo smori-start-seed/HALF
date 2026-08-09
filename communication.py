@@ -12,11 +12,12 @@ class Message:
     A message that can be sent between cells or clusters.
     """
 
-    def __init__(self, sender, content, message_type="info", ttl=10):
+    def __init__(self, sender, content, message_type="info", ttl=10, receiver=None):
         self.sender = sender
         self.content = content
         self.type = message_type
         self.ttl = ttl
+        self.receiver = receiver
         self.strength = 1.0
         self.timestamp = None
 
@@ -33,13 +34,14 @@ class Message:
             'content': self.content,
             'type': self.type,
             'ttl': self.ttl,
+            'receiver': self.receiver,
             'strength': self.strength
         }
 
     @classmethod
     def from_dict(cls, data):
         """Create a message from a dictionary."""
-        msg = cls(data['sender'], data['content'], data['type'], data['ttl'])
+        msg = cls(data['sender'], data['content'], data['type'], data['ttl'], data.get('receiver'))
         msg.strength = data['strength']
         return msg
 
@@ -57,7 +59,7 @@ class CommunicationNetwork:
         """
         Send a message from sender to receiver.
         """
-        msg = Message(sender, content, message_type)
+        msg = Message(sender, content, message_type, receiver=receiver)
         msg.timestamp = len(self.message_history)
         self.messages.append(msg)
         self.message_history.append(msg.to_dict())

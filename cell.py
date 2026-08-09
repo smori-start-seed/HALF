@@ -99,7 +99,9 @@ class Cell:
         """Process received messages."""
         for msg in self.messages[:]:
             if isinstance(msg.content, list):
-                self.absorb_info(Cell(info=msg.content))
+                temp_cell = Cell()
+                temp_cell.info = msg.content
+                self.absorb_info(temp_cell)
             self.messages.remove(msg)
 
     def receive_message(self, message):

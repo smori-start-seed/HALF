@@ -18,7 +18,7 @@ from constants import (
 from cell import Cell
 from cluster import Cluster
 from hierarchy import HierarchyManager
-from energy import Metabolism
+from energy import Metabolism, EnergySource
 from communication import CommunicationNetwork
 from memory import Memory
 import random

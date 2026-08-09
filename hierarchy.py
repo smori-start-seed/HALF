@@ -235,51 +235,6 @@ class HierarchyManager:
         self.meta_clusters.update(new_meta_clusters)
         return new_meta_clusters
 
-    def _clusters_are_similar(self, cluster1, cluster2, threshold=0.5):
-        """
-        Check if two clusters are similar enough to be grouped.
-        """
-        # Check shared info
-        common_info = len(set(cluster1.shared_info) & set(cluster2.shared_info))
-        total_info = len(set(cluster1.shared_info) | set(cluster2.shared_info))
-        info_similarity = common_info / total_info if total_info > 0 else 0
-
-        # Check spatial proximity (simple: distance between centers)
-        center1 = cluster1.center_x, cluster1.center_y
-        center2 = cluster2.center_x, cluster2.center_y
-        distance = ((center1[0] - center2[0])**2 + (center1[1] - center2[1])**2)**0.5
-        max_distance = (cluster1.size**2 + cluster2.size**2)**0.5
-        spatial_similarity = 1 - (distance / max_distance) if max_distance > 0 else 1
-
-        # Combined similarity
-        combined = (info_similarity * 0.7) + (spatial_similarity * 0.3)
-        return combined > threshold
-
-    def _clusters_are_similar(self, cluster1, cluster2, threshold=0.5):
-        """
-        Check if two clusters are similar enough to be grouped.
-        Similarity is based on:
-        - Shared information
-        - Spatial proximity
-        """
-        # 1. Information similarity
-        common_info = len(set(cluster1.shared_info) & set(cluster2.shared_info))
-        total_info = len(set(cluster1.shared_info) | set(cluster2.shared_info))
-        info_similarity = common_info / total_info if total_info > 0 else 0.0
-
-        # 2. Spatial similarity (distance between centers)
-        dx = cluster1.center_x - cluster2.center_x
-        dy = cluster1.center_y - cluster2.center_y
-        distance = (dx**2 + dy**2)**0.5
-
-        # 👇 KORREKTUR: Nutze len(cluster) statt cluster.size
-        max_distance = (len(cluster1)**2 + len(cluster2)**2)**0.5  # 🔥 Fix: len() statt .size
-        spatial_similarity = 1 - min(1.0, distance / max_distance) if max_distance > 0 else 1.0
-
-        # Combined similarity (70% info, 30% spatial)
-        combined = (info_similarity * 0.7) + (spatial_similarity * 0.3)
-        return combined > threshold
-        
     def _meta_clusters_are_similar(self, meta1, meta2, threshold=0.5):
         """
         Check if two meta-clusters are similar enough to be grouped.

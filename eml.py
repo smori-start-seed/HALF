@@ -8,6 +8,7 @@ Now with:
 - Hierarchy consideration
 """
 
+from cell import Cell
 from constants import (
     DEACTIVATION_PROBABILITY, REACTIVATION_PROBABILITY,
     EXPLORATION_PROBABILITY, FUSION_PROBABILITY

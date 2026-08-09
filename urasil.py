@@ -146,7 +146,9 @@ class Urasil:
         if similar_situations:
             outcomes = [s['outcome'] for s in similar_situations if 'outcome' in s and s['outcome'] is not None]
             if outcomes:
-                best_outcome = max(outcomes)
+                # Map string outcomes to numeric values for proper comparison
+                outcome_scores = {'bad': 0, 'neutral': 1, 'good': 2}
+                best_outcome = max(outcomes, key=lambda x: outcome_scores.get(x, 0))
                 for s in similar_situations:
                     if s.get('outcome') == best_outcome and 'decision' in s:
                         candidate_decision = s['decision']

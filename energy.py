@@ -114,6 +114,7 @@ class Metabolism:
         self.energy_history.append({
             'cell': (cell.x, cell.y),
             'amount': amount,
+            'type': 'consumption',
             'step': len(self.energy_history)
         })
         return True

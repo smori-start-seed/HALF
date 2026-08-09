@@ -96,9 +96,9 @@ For critical applications of HALF, we recommend establishing an ethical review b
 
 For ethical questions or concerns about HALF:
 
-- Email: [your email]
-- GitHub Issues: [repository link]/issues
-- Ethical Concerns Form: [link to form]
+- Email: half@smori-start-seed.github
+- GitHub Issues: https://github.com/smori-start-seed/HALF/issues
+- Ethical Concerns Form: https://github.com/smori-start-seed/HALF/issues/new?template=ethical-concern.md
 
 ---
 
