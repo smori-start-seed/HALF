@@ -4,7 +4,10 @@ Implements the Golden Code of Ethics for HALF systems.
 Based on Simon Mori's gold.txt and extended for AI safety.
 
 This module ensures that HALF operates within ethical boundaries.
+Gate-integriert: Jede Aktion braucht Consent durchs Gate.
 """
+
+from Gate import darf, zustimmen, zustimmung_einholen, _loggen
 
 # ========== GOLDEN CODE OF ETHICS (aus gold.txt) ==========
 GOLDEN_CODE = """
@@ -157,6 +160,7 @@ class EthicsEnforcer:
     """
     Enforces ethical constraints on HALF's operations.
     Can block actions that violate ethical principles.
+    Gate-integriert: Consent durchs Gate ist Voraussetzung.
     """
 
     def __init__(self, strict_mode=True):
@@ -169,19 +173,32 @@ class EthicsEnforcer:
         Returns:
             tuple: (allowed: bool, message: str, modified_action: str or None)
         """
+        # Gate: Consent prüfen (kongruent mit Colorverse)
+        kanal = f"half-{action}"
+        if not darf(kanal):
+            _loggen(kanal, "gate_verweigert", erlaubt=False)
+            if self.strict_mode:
+                return (False, f"GATE VERWEIGERT: Kein Consent für '{action}'", None)
+            # In non-strict mode: fragen
+            if not zustimmung_einholen(kanal, zweck=f"HALF Aktion: {action}"):
+                return (False, f"GATE VERWEIGERT: Consent abgelehnt für '{action}'", None)
+
         ethical, message = self.checker.check_action(action, context)
 
         if not ethical and self.strict_mode:
             # In strict mode, block the action
+            _loggen(kanal, "ethik_verweigert", erlaubt=False)
             return (False, message, None)
 
         # Check the decision more thoroughly
         if urasil and harmony and colorverse:
             ethical, message = self.checker.check_decision(action, urasil, harmony, colorverse)
             if not ethical and self.strict_mode:
+                _loggen(kanal, "ethik_verweigert", erlaubt=False)
                 return (False, message, None)
 
-        # If we get here, action is ethical or we're in non-strict mode
+        # If we get here, action is ethical and Gate-consented
+        _loggen(kanal, "erlaubt", erlaubt=True)
         return (True, message, action)
 
     def get_ethics_status(self):
