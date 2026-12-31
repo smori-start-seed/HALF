@@ -104,3 +104,18 @@ For ethical questions or concerns about HALF:
 
 **Remember: With great power comes great responsibility.**
 **Use HALF wisely, ethically, and for the benefit of all.**
+
+---
+
+## Gate Integration
+
+HALF's `EthicsEnforcer` integrates with the consent Gate (see `Gate.py`):
+
+- Every action requires prior consent via the Gate (channel: `half-<action>`)
+- Consent is stored in `vereinbarungen.json` (ledger)
+- All attempts are logged in `gate_log.json`
+- In strict mode, actions without consent are blocked
+- In non-strict mode, the Gate asks for consent interactively
+
+This ensures that HALF operates only with explicit user consent, congruent
+with the FARB-OS ecosystem's Gate pattern.
